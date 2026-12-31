@@ -46,3 +46,38 @@
 - **T5 (Encoder decoder seq2seq)**: Adds short prefix to beginning of input sequence to change seq to an NLP task. Used for translation and Q/A.
 - **BART (Encoder Decoder)**: It intentionsally corrupts input text, feeds noisy data to encoder and reconstructs data back (denoises) through decoder. Great for text generation.
 - **GPT (Decoder Only)**: Predicts next token using masked self-attention to not look ahead. It is unnidirectional left to right. Also good in text generation and coding.
+
+
+---
+## Date: December 31, 2026
+
+**Learned steps of a RAG pipeline**
+
+- **RAG**: Retrieval Augmented Generation connects LLM to external knowledge base to retrieve relevant, private, or uptodate facts at query time. Avoids hallucinations which is LLM inventing its own answers at runtime that seem correct but are not because it only knows data it was pretrained on.
+ - **Stage 1 Indexing**:
+	1. Split documents into smaller chunks called tokens.
+	2. Convert each token into a dense vector using an embedding model.
+	3. Save vectors in a vector database.
+ - **Stage 2 Retrieval & Generation**:
+	1. Tokenize and convert user's prompt into a vector using the same embedding model.
+	2. Search vector database for top-k closest chunks based on a similarity algorithm (cosine similarity / ANN).
+	3. Augment retrieved chunks into the prompt alongside the user's question.
+	4. LLM reads the context and generates a response back to user which is grounded.
+   
+
+**Then learned steps of a standard transformer architecture**
+
+  1. Split input text into tokens (words/subwords) and map each to a vocabulary ID.
+  2. Convert each token ID into a dense vector representing its basic meaning known as embedding.
+  3. Add a positional vector to each embedding so word order is preserved because transformer processes text in parallel.
+  4. Every input token creates Q, K, V vectors and attend to all other tokens bidirectionally to learn context (multihead self attention)
+  5. Add input vector back (residual connection) so original info isnt lost and normalize values to stabilize training (Add & Norm).
+  6. Pass updated vector into a FFN and another Add & Norm (repeated for N encoders).
+  7. Convert output words into target embedding and add positional encoding.
+  8. Causal masking blocks future tokens to prevent peeking ahead so output tokens attend to only earlier output tokens (masked multihead self attention).
+  9. Decoder sends queries to match with encoder's keys and values through cross attention to focus on relevant input words, Add & Norm.
+  10.  Process token through FFN, Add & Norm again (repeated for N decoders)
+  11.  Linear layer to project decoder output to vocabulary size to give raw scores for each word, softmax to convert logits to probablities, highest probability word chosen
+
+**Next module was learning about Langchain.** 
+I started reading “quick-start” docs and am currently following the steps. I downloaded python packages, created tool calling agent agent.py, and created a gemini API key from google AI studio. Due to internet connectivity errors, I was unable to run the file smoothly. I’ll continue the documentation further on Friday.
